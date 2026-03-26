@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% block title %}Delegate Poster Preview - VirtualFest{% endblock %}
+
+{% block content %}
+<style>
+    .poster-mockup {
+        background: linear-gradient(135deg, #2451d9 0%, #b0b5e4 100%);
+        border-radius: 1.5rem;
+        position: relative;
+        padding: 3rem 2rem;
+        box-shadow: 0 25px 50px rgba(11, 19, 43, 0.3);
+        color: white;
+        overflow: hidden;
+    }
+
+    .poster-border {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+        border: 3px solid #E63946;
+        border-radius: 1rem;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .poster-inner-border {
+        position: absolute;
+        top: 27px;
+        left: 27px;
+        right: 27px;
+        bottom: 27px;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 0.8rem;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .poster-content {
+        position: relative;
+        z-index: 2;
+        padding: 2rem 1rem;
+    }
+
+    .download-section {
+        background: white;
+        border-radius: 1.5rem;
+        padding: 3rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+</style>
+
+<div class="container py-5">
+
+
+
+    <div class="row g-5 align-items-stretch">
+        
+        <!-- Interactive Panel -->
+        <div class="col-lg-5">
+            
+            <div class="download-section text-center">
+                
+
+                <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center mx-auto mb-4"
+                    style="width: 80px; height: 80px;">
+                    <i class="bi bi-file-earmark-pdf fs-1 text-primary"></i>
+                </div>
+                <h2 class="fw-bold text-dark mb-3">Your Official VIP Lineup is Ready</h2>
+                <p class="text-muted fs-5 mb-5">Review your personalized delegate poster. Click below to download the
+                    high-resolution PDF for printing or fast digital entry.</p>
+
+                <a href="{% url 'users:all_entry_passes' %}" target="_blank"
+                    class="btn btn-danger btn-lg rounded-pill py-3 px-4 shadow-lg fw-bold fs-5 w-100 mb-3"
+                    style="background: linear-gradient(135deg, #E63946 0%, #d90429 100%); border: none;">
+                    <i class="bi bi-download me-2"></i> Download PDF Poster
+                </a>
+                <p class="small text-muted"><i class="bi bi-shield-check text-success me-1"></i> Securely generated
+                    ticket #{{ user.id }}0{{ registrations|length }}</p>
+
+                    <div class="row align-items-center mb-5">
+                    <div class="col-12">
+                        <a href="{% url 'users:profile' %}" class="btn btn-outline-secondary rounded-pill px-4 mb-4">
+                            <i class="bi bi-arrow-left me-2"></i> Back to Profile
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+
+
+        <!-- Poster HTML Mockup -->
+        <div class="col-lg-7">
+            <div class="poster-mockup text-center">
+                <div class="poster-border"></div>
+                <div class="poster-inner-border"></div>
+
+                <div class="poster-content">
+                    <h6 class="text-danger fw-bold mb-4" style="letter-spacing: 2px;">OFFICIAL Delegate LINEUP</h6>
+                    <h1 class="fw-bold text-white mb-5" style="font-size: 3.5rem; letter-spacing: -1px;">VIRTUAL FEST
+                    </h1>
+
+                    <p class="mb-2" style="color: #A8DADC; font-size: 1.1rem;">EXCLUSIVELY RESERVED FOR:</p>
+                    <h2 class="fw-bold text-white mb-5">{{ user.get_full_name|default:user.username|upper }}</h2>
+
+                    <hr style="border-top: 2px solid #E63946; width: 60%; margin: 0 auto 3rem auto; opacity: 1;">
+
+                    <h4 class="text-danger fw-bold mb-4">YOUR EVENT SCHEDULE</h4>
+
+                    <div class="schedule-list pb-4">
+                        {% for reg in registrations %}
+                        <div class="mb-4 text-center">
+                            <h4 class="fw-bold text-white mb-2">{{ reg.event.title|upper|truncatechars:35 }}</h4>
+                            <p style="color: #A8DADC; font-size: 1.1rem;" class="mb-0">{{ reg.event.date }}
+                                &nbsp;|&nbsp; {{ reg.event.time }}</p>
+                        </div>
+                        {% if not forloop.last %}
+                        <div class="text-danger mb-4" style="font-size: 1.2rem;">• &nbsp; • &nbsp; •</div>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+
+                    <div class="mt-4 pt-4 border-top border-secondary border-opacity-50">
+                        <p style="color: #A8DADC; font-size: 0.9rem;" class="mb-0">PRESENT THIS DIGITAL POSTER AT THE
+                            VENUE FOR ENTRY ACCESS</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

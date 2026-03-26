@@ -1,0 +1,171 @@
+/* Premium Blue and White Theme */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+:root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f0f5fa;
+    --text-primary: #1e3a5f;
+    --text-secondary: #5c728a;
+    --accent-blue: #0d6efd;
+    --accent-blue-hover: #0b5ed7;
+    --gradient-blue: linear-gradient(135deg, #0d6efd 0%, #4facfe 100%);
+    --shadow-sm: 0 4px 12px rgba(13, 110, 253, 0.08);
+    --shadow-md: 0 10px 24px rgba(13, 110, 253, 0.15);
+}
+
+body {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Navbar */
+.navbar {
+    background: var(--bg-primary) !important;
+    box-shadow: var(--shadow-sm);
+    border-bottom: 1px solid #e1eaf4;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.5rem;
+    background: var(--gradient-blue);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-link {
+    color: var(--text-primary) !important;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--accent-blue) !important;
+}
+
+/* Cards & Interactions */
+.card, .list-group-item {
+    background: var(--bg-primary) !important;
+    border: none !important;
+    border-radius: 16px !important;
+    box-shadow: var(--shadow-sm);
+    color: var(--text-primary);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-md);
+}
+
+.card-header, .card-footer {
+    background: var(--bg-primary) !important;
+    border-color: #e1eaf4 !important;
+}
+
+/* Typography Links */
+a {
+    transition: color 0.3s, background-color 0.3s;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.text-muted {
+    color: var(--text-secondary) !important;
+}
+
+/* Buttons */
+.btn-primary {
+    background: var(--gradient-blue) !important;
+    border: none !important;
+    border-radius: 50px;
+    font-weight: 600;
+    padding: 0.5rem 1.5rem;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+    color: #fff !important;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 172, 254, 0.4);
+}
+
+.btn-outline-primary {
+    color: var(--accent-blue) !important;
+    border: 2px solid var(--accent-blue) !important;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-outline-primary:hover {
+    background: var(--gradient-blue) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Form Controls */
+.form-control, .form-select, input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="search"], textarea {
+    background-color: #f8fbff !important;
+    border: 2px solid #e1eaf4 !important;
+    color: var(--text-primary) !important;
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    transition: all 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-control:focus, .form-select:focus, input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, input[type="number"]:focus, input[type="search"]:focus, textarea:focus {
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15) !important;
+    border-color: var(--accent-blue) !important;
+    background-color: #fff !important;
+    outline: none;
+}
+
+form label {
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    display: block;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+form p {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+/* Hero Section */
+.hero-section {
+    background: var(--bg-primary) !important;
+    border-radius: 20px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+    color: var(--text-primary) !important;
+}
+
+/* Interactive tables */
+.table {
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--bg-primary);
+    box-shadow: var(--shadow-sm);
+}
+.table thead th {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+    border-bottom: 2px solid #e1eaf4;
+}

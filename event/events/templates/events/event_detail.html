@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block title %}{{ event.title }} - VirtualFest{% endblock %}
+{% block content %}
+
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0 mb-4">
+            {% if event.image %}
+            <img src="{{ event.image }}" class="card-img-top" alt="{{ event.title }}">
+            {% endif %}
+            <div class="card-body p-4">
+                <h2 class="card-title fw-bold">{{ event.title }}</h2>
+                <span class="badge bg-info mb-3 fs-6">{{ event.category.name }}</span>
+                <h5 class="mt-3">Description</h5>
+                <p>{{ event.description|linebreaks }}</p>
+
+                {% if event.speakers.exists %}
+                <h5 class="mt-5 border-top pt-4 text-primary">Featured Speakers</h5>
+                <div class="row mt-3">
+                    {% for speaker in event.speakers.all %}
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-center p-3 rounded-4 bg-light border">
+                            {% if speaker.profile_picture %}
+                            <img src="{{ speaker.profile_picture.url }}"
+                                class="rounded-circle me-3 shadow-sm border border-white border-3" width="70"
+                                height="70" style="object-fit: cover;">
+                            {% else %}
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3 shadow-sm border border-white border-3"
+                                style="width: 70px; height: 70px; font-size: 28px; font-weight: bold;">
+                                {{ speaker.name|first|upper }}
+                            </div>
+                            {% endif %}
+                            <div>
+                                <h6 class="mb-1 fw-bold">{{ speaker.name }}</h6>
+                                {% if speaker.bio %}
+                                <small class="text-muted d-block lh-sm">{{ speaker.bio|truncatewords:15 }}</small>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 sticky-top" style="top: 20px;">
+            <div class="card-body p-4">
+                <h4 class="mb-4">Event Info</h4>
+                <ul class="list-unstyled">
+                    <li class="mb-3"><strong>Date:</strong><br>{{ event.date }}</li>
+                    <li class="mb-3"><strong>Time:</strong><br>{{ event.time }}</li>
+                    <li class="mb-3"><strong>Location:</strong><br>{{ event.location }}</li>
+                    <li class="mb-3"><strong>Capacity:</strong><br>{{ event.registrations.count }} / {{event.capacity}}</li>
+
+                    {% if event.is_free %}
+                    <h3 class="text-3xl font-extrabold text-green-500">
+                        Free
+                    </h3>
+                    {% else %}
+                    <h3 class="text-3xl font-extrabold text-yellow-500">
+                        ₹ {{ event.price }}
+                    </h3>
+                    {% endif %}
+
+                </ul>
+                <hr>
+                {% if user.is_authenticated %}
+                {% if is_registered %}
+                <div class="alert alert-success mt-3 text-center">
+                    <h4 class="text-success fw-bold"><i class="bi bi-check-circle-fill me-2"></i> Registered</h4>
+                    <p class="text-muted small mb-0">You are already on the guest list.</p>
+                    <a href="{% url 'users:profile' %}" class="btn btn-sm btn-outline-success mt-2">Go to VIP
+                        Profile</a>
+                </div>
+                {% elif event.registrations.count < event.capacity %} <a
+                    href="{% url 'events:event_register' event.id %}" class="btn btn-primary w-100 btn-lg mt-3">Register
+                    Now</a>
+                    {% else %}
+                    <button class="btn btn-secondary w-100 btn-lg mt-3" disabled>Event Full</button>
+                    {% endif %}
+                    {% else %}
+                    <div class="alert alert-warning text-center">
+                        Please <a href="{% url 'users:login' %}?next={{ request.path }}">login</a> to register.
+                    </div>
+                    {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

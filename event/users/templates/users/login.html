@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Login - VirtualFest{% endblock %}
+{% block content %}
+<div class="row justify-content-center mb-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card mt-5 border-0">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold text-primary">Welcome Back</h2>
+                    <p class="text-muted">Login to manage your event registrations</p>
+                </div>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary w-100 mt-4 py-2 fs-5 shadow-sm">Login</button>
+                </form>
+                <p class="text-center mt-4">Don't have an account? <a href="{% url 'users:register' %}" class="text-decoration-none fw-bold">Register</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

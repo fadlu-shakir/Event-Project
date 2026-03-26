@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Register - VirtualFest{% endblock %}
+{% block content %}
+<div class="row justify-content-center mb-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card mt-5 border-0">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold text-primary">Create an Account</h2>
+                    <p class="text-muted">Join the platform to register for events</p>
+                </div>
+                <style>
+                    /* Hide Django's verbose password requirements help text */
+                    .helptext, .help-block { display: none !important; }
+                    form ul:not(.errorlist) { display: none !important; }
+                </style>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary w-100 mt-4 py-2 fs-5 shadow-sm">Sign Up</button>
+                </form>
+                <p class="text-center mt-4">Already have an account? <a href="{% url 'users:login' %}" class="text-decoration-none fw-bold">Login</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% block title %}Event Gallery - VirtualFest{% endblock %}
+{% block content %}
+<style>
+    .gallery-item {
+        overflow: hidden;
+        border-radius: 15px;
+        position: relative;
+        cursor: pointer;
+        height: 300px;
+    }
+    .gallery-item img {
+        transition: transform 0.5s ease;
+        object-fit: cover;
+        height: 100%;
+        width: 100%;
+    }
+    .gallery-item:hover img {
+        transform: scale(1.1);
+    }
+    .gallery-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(to top, rgba(128, 119, 119, 0.8), transparent);
+        color: white;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+    }
+    .gallery-item:hover .gallery-overlay {
+        opacity: 1;
+    }
+    .gallery-overlay h5 {
+        transform: translateY(20px);
+        transition: transform 0.4s ease;
+        margin-bottom: 5px;
+        text-shadow: 2px 2px 4px rgba(125, 124, 124, 0.5);
+    }
+    .gallery-item:hover .gallery-overlay h5 {
+        transform: translateY(0);
+    }
+    .gallery-overlay p {
+        transform: translateY(20px);
+        transition: transform 0.4s ease;
+        opacity: 0;
+        margin-bottom: 0;
+    }
+    .gallery-item:hover .gallery-overlay p {
+        transform: translateY(0);
+        opacity: 1;
+        transition-delay: 0.1s;
+    }
+    .gallery-wrapper {
+        margin-bottom: 50px;
+    }
+</style>
+
+<div class="container gallery-wrapper mt-4">
+    <h2 class="mb-4 text-center fw-bold text-primary">Tech Event Gallery</h2>
+    <p class="text-center text-muted mb-5">Explore the vibrant community of our cutting-edge tech events and panels.</p>
+    
+    <div class="row g-4">
+       
+
+        <!-- Static Tech Event Photos curated for the gallery -->
+        <div class="col-sm-6 col-lg-4">
+            <div class="gallery-item shadow-sm">
+                <img src="https://i.pinimg.com/1200x/17/ec/ba/17ecba26c7e13fd56645dbce83bd0bff.jpg" alt="Tech Conference">
+                <div class="gallery-overlay">
+                    <h5 class="fw-bold">Global Tech Summit</h5>
+                    <p class="small">Main Stage Keynote</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+            <div class="gallery-item shadow-sm">
+                <img src="https://i.pinimg.com/736x/bf/94/01/bf94018ff61155bd99dc64f58b0049f4.jpg" alt="Developer Meetup">
+                <div class="gallery-overlay">
+                    <h5 class="fw-bold">Developer Meetup</h5>
+                    <p class="small">Interactive Workshops</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+            <div class="gallery-item shadow-sm">
+                <img src="https://i.pinimg.com/736x/32/9c/b5/329cb58089fd1d0f6db8e44480db2a0c.jpg" alt="Networking">
+                <div class="gallery-overlay">
+                    <h5 class="fw-bold">Innovator's Lounge</h5>
+                    <p class="small">Networking & Collaboration</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+            <div class="gallery-item shadow-sm">
+                <img src="https://i.pinimg.com/736x/07/24/08/0724084c00c27f93d3b705282edf2179.jpg" alt="Hackathon">
+                <div class="gallery-overlay">
+                    <h5 class="fw-bold">AI Hackathon</h5>
+                    <p class="small">Coding intensely through the night</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+            <div class="gallery-item shadow-sm">
+                <img src="https://i.pinimg.com/736x/73/a2/5f/73a25ff55321b5a79ac0e04bfceb8de7.jpg" alt="Startup Pitch">
+                <div class="gallery-overlay">
+                    <h5 class="fw-bold">Startups Pitch Desk</h5>
+                    <p class="small">Founders presenting brilliant ideas</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+            <div class="gallery-item shadow-sm">
+                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=80" alt="Tech Workshop">
+                <div class="gallery-overlay">
+                    <h5 class="fw-bold">Women in Tech</h5>
+                    <p class="small">Fireside Panel Discussion</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

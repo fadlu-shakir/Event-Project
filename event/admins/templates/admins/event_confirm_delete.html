@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Delete {{ object.title }} - VirtualFest{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow-sm text-center p-5 border-danger border-2">
+            <h2 class="text-danger mb-4">Confirm Deletion</h2>
+            <p class="fs-5">Are you sure you want to delete the event <br><strong>"{{ object.title }}"</strong>?</p>
+            <p class="text-muted">This action is irreversible and will delete all related registrations.</p>
+            
+            <form method="post" class="mt-4">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-lg mx-2">Yes, Delete</button>
+                <a href="{% url 'admins:event_list' %}" class="btn btn-secondary btn-lg mx-2">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
